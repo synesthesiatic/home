@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>synesthesia</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500;1,600&family=Gaegu:wght@400;700&family=UnifrakturCook:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{--bg1:#221223;--bg2:#3a1f3e;--accent:#e8a1d9;--glow:#ffd19b;--ink:#f6e9ef;--soft:#cdb3c6;--card:rgba(38,24,42,.74);--line:rgba(255,190,220,.2)}
+*{box-sizing:border-box}
+*{cursor:default;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+a,a *,button,button *,input,[onclick]{cursor:pointer}
+img{-webkit-user-drag:none;user-drag:none}
+html{scroll-behavior:smooth}
+body{margin:0;min-height:100vh;color:var(--ink);font:400 1.3rem/1.55 Gaegu,cursive;background:radial-gradient(120% 80% at 50% 0%,var(--bg2),var(--bg1) 70%) fixed;overflow-x:hidden}
+canvas#rain{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;opacity:.55}
+#lights{position:fixed;top:0;left:0;right:0;height:64px;pointer-events:none;z-index:5}
+#lights b{position:absolute;width:11px;height:15px;border-radius:50% 50% 55% 55%;background:var(--glow);box-shadow:0 0 14px 5px color-mix(in srgb,var(--glow) 55%,transparent),0 0 40px 12px color-mix(in srgb,var(--glow) 18%,transparent);animation:tw 4s ease-in-out infinite}
+#lights b::before{content:"";position:absolute;left:50%;top:-8px;width:1px;height:9px;background:#fff3;}
+@keyframes tw{0%,100%{opacity:.95}50%{opacity:.45}}
+header,main,footer{position:relative;z-index:2;max-width:900px;margin:0 auto;padding:0 20px}
+header{padding-top:84px;display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;justify-content:space-between}
+.logo{font:700 1.7rem UnifrakturCook,serif;color:var(--ink);text-decoration:none;text-shadow:0 0 14px var(--accent)}
+nav{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+nav a{color:var(--soft);text-decoration:none;padding:2px 14px;border-radius:99px;border:1px solid transparent;transition:.2s}
+nav a:hover{color:var(--ink);border-color:var(--line)}
+nav a.on{color:#2a1428;background:var(--accent);box-shadow:0 0 18px color-mix(in srgb,var(--accent) 50%,transparent)}
+.view{display:none;padding:30px 0 60px}.view.on{display:block;animation:in .5s ease}
+@keyframes in{from{opacity:0;transform:translateY(10px)}}
+.hero{text-align:center;padding:6vh 0 4vh}
+.mark{font:700 clamp(3.4rem,15vw,8rem)/1 UnifrakturCook,serif;margin:0;color:#fff;text-shadow:0 0 12px var(--accent),0 0 42px var(--accent),0 0 90px color-mix(in srgb,var(--accent) 55%,transparent);cursor:default;user-select:none}
+.mark span{display:inline-block;transition:transform .25s cubic-bezier(.3,1.8,.5,1)}
+.mark span:hover{transform:translateY(-12px) rotate(-6deg)}
+.tag{font:italic 600 1.55rem 'Cormorant Garamond',serif;color:var(--soft);margin:.4em 0 0}
+.pill{display:inline-block;border:1px solid var(--line);border-radius:99px;padding:0 12px;font-size:1.05rem;color:var(--accent);margin-top:14px}
+.grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));margin-top:26px}
+.win{background:var(--card);border:1px solid var(--line);border-radius:16px 16px 12px 12px;backdrop-filter:blur(8px);box-shadow:0 12px 40px #0007;overflow:hidden;transition:transform .3s cubic-bezier(.3,1.6,.5,1)}
+a.win{display:block;color:inherit;text-decoration:none}
+.win:hover{transform:translateY(-5px) rotate(-.6deg)}.win:nth-child(even):hover{transform:translateY(-5px) rotate(.6deg)}
+.bar{display:flex;justify-content:space-between;align-items:center;padding:5px 14px;background:rgba(255,255,255,.06);border-bottom:1px solid var(--line);font-weight:700;color:var(--accent)}
+.bar i{display:flex;gap:5px}.bar i::before,.bar i::after{content:"";width:9px;height:9px;border-radius:50%;border:1px solid var(--accent);opacity:.7}
+.body{padding:12px 18px 16px}
+.body p{margin:.4em 0}
+h2{font:italic 600 2.3rem 'Cormorant Garamond',serif;margin:.2em 0 .5em;color:var(--ink)}
+.post h2,.post h3,.post h4{font-family:'Cormorant Garamond',serif;font-style:italic;color:var(--accent)}
+.post img{max-width:100%;border-radius:10px;margin:8px 0}
+.post a,.body a{color:var(--accent)}
+.post code{background:#0005;padding:0 6px;border-radius:6px}
+.post pre{background:#0006;padding:12px;border-radius:10px;overflow:auto;font-size:1rem}
+.post blockquote{margin:.6em 0;padding-left:14px;border-left:3px solid var(--accent);color:var(--soft)}
+.meta{color:var(--soft);font-size:1.05rem}
+.stack{display:grid;gap:16px}
+.back{background:none;border:0;color:var(--accent);font:inherit;cursor:pointer;padding:0 0 10px}
+.vrow{display:flex;flex-wrap:wrap;gap:20px;align-items:flex-start;justify-content:center;margin:0 auto 10px}
+.vnote{width:min(250px,100%);margin-top:16px;transform:rotate(1.2deg)}
+.vid{width:min(440px,100%);margin:0;aspect-ratio:16/9;border-radius:22px;overflow:hidden;border:1px solid var(--line);background:rgba(0,0,0,.35);box-shadow:0 12px 40px #0007,0 0 50px color-mix(in srgb,var(--accent) 22%,transparent)}
+.vid iframe{width:100%;height:100%;border:0;display:block;border-radius:22px}
+.vid p{font-size:1.05rem;line-height:1.3;height:100%;margin:0;display:grid;place-items:center;text-align:center;padding:20px;color:var(--soft)}
+.amb{font:inherit;width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--soft);cursor:pointer;line-height:1;transition:.2s}
+.amb:hover{color:var(--ink);border-color:var(--accent)}
+.amb.on{color:#2a1428;background:var(--accent);box-shadow:0 0 18px color-mix(in srgb,var(--accent) 50%,transparent)}
+.sp{position:fixed;pointer-events:none;z-index:9;font-size:15px;color:var(--accent);text-shadow:0 0 8px var(--accent);animation:sp 1s ease-out forwards}
+@keyframes sp{to{transform:translate(var(--dx),var(--dy)) rotate(var(--r));opacity:0}}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+@media(prefers-reduced-motion:reduce){#lights b,.view.on{animation:none}canvas#rain{display:none}}
+</style></head><body>
+<canvas id="rain"></canvas><div id="lights"></div>
+<header><a class="logo" href="#home">synesthesia</a>
+<nav><a href="#home">home</a><a href="#about">about</a><a href="#blog">blog</a><a href="#music">music</a><a href="#projects">projects</a><button id="amb" class="amb" aria-pressed="false" aria-label="rain and fan sounds" title="rain and fan sounds">☂</button></nav></header>
+<main>
+<section class="view" id="v-home"><div class="hero"><h1 class="mark" id="mark" aria-label="synesthesia"></h1>
+<p class="tag" id="tag"></p><span class="pill">she/her</span></div>
+<div class="vrow"><div class="vid" id="vid"></div><div class="win vnote" id="vnote"><div class="bar">video.txt<i></i></div><div class="body" id="vnotebody"></div></div></div>
+<div class="grid" id="homegrid"></div></section>
+<section class="view" id="v-about"><h2>about</h2><div class="win"><div class="bar">about.txt<i></i></div><div class="body" id="about"></div></div></section>
+<section class="view" id="v-blog"><h2>little notes</h2><div class="stack" id="posts"></div></section>
+<section class="view" id="v-post"><button class="back" onclick="location.hash='blog'">back to notes</button><div class="win"><div class="bar" id="ptitle">note<i></i></div><div class="body post" id="pbody"></div></div></section>
+<section class="view" id="v-music"><h2>music</h2><div class="grid" id="music"></div></section>
+<section class="view" id="v-projects"><h2>projects</h2><div class="grid" id="projects"></div></section>
+</main>
+<script>
+/* ===== edit me: all the content lives here ===== */
+const CFG={
+ tagline:'music producer & software engineer',
+ videoNote:`one of my favorite comfort videos from spiff..`,
+ video:'https://youtu.be/G4wmL-1yPaI',
+ about:`hi, i'm **synesthesia**.\n\i make music, make neat little programs, and this little webpage is where i keep my thoughts.`,
+ music:[{title:'placeholder',note:'no music yet teehee',url:'#music'}],
+ projects:[{title:'Limeko Engine',note:'A free, open-source 2D & 3D game engine programmed in C#.',url:'#projects'}]
+};
+/* ===== helpers ===== */
+const $=s=>document.querySelector(s),esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const inl=s=>s.replace(/`([^`]+)`/g,'<code>$1</code>').replace(/!\[([^\]]*)\]\(([^)\s]+)\)/g,'<img alt="$1" src="$2">').replace(/\[([^\]]+)\]\(([^)\s]+)\)/g,'<a href="$2" target="_blank" rel="noopener">$1</a>').replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>').replace(/\*([^*]+)\*/g,'<i>$1</i>');
+function md(t){let h='',ul=0,code=null;const c=()=>{if(ul){h+='</ul>';ul=0}};
+ for(const l of t.split('\n')){let m;
+  if(l.startsWith('```')){if(code===null){c();code=[]}else{h+='<pre>'+esc(code.join('\n'))+'</pre>';code=null}continue}
+  if(code){code.push(l);continue}
+  if(m=l.match(/^(#{1,3})\s+(.*)/)){c();const n=m[1].length+1;h+=`<h${n}>${inl(esc(m[2]))}</h${n}>`}
+  else if(m=l.match(/^[-*]\s+(.*)/)){if(!ul){h+='<ul>';ul=1}h+='<li>'+inl(esc(m[1]))+'</li>'}
+  else if(m=l.match(/^>\s?(.*)/)){c();h+='<blockquote>'+inl(esc(m[1]))+'</blockquote>'}
+  else if(/^---+$/.test(l)){c();h+='<hr>'}
+  else if(l.trim()){c();h+='<p>'+inl(esc(l))+'</p>'}else c()}
+ c();return h}
+/* ===== posts: posts/index.json lists the .md files; header lines are [Title:"x"] [Created:"11/27/2026"] [Edited] ===== */
+function parse(f,t){const meta={},L=t.replace(/\r/g,'').split('\n');let i=0;
+ for(;i<L.length;i++){const m=L[i].match(/^\[(\w+)(?::\s*"(.*)")?\]\s*$/);if(m)meta[m[1].toLowerCase()]=m[2]||true;else if(L[i].trim())break}
+ const body=L.slice(i).join('\n');return{slug:f.replace(/\.md$/,''),title:meta.title||f,created:meta.created||'',edited:meta.edited,ts:Date.parse(meta.created)||0,body}}
+let POSTS=[];
+async function loadPosts(){try{const idx=await(await fetch('posts/index.json')).json();
+ POSTS=(await Promise.all(idx.map(async f=>{try{return parse(f,await(await fetch('posts/'+f)).text())}catch(e){return null}}))).filter(Boolean).sort((a,b)=>b.ts-a.ts)}catch(e){POSTS=[]}}
+const when=p=>(p.created||'')+(p.edited?(p.edited===true?' (edited)':' (edited '+p.edited+')'):'');
+function card(cls,title,inner,href){return`<${href?'a href="'+href+'"':'div'} class="win ${cls||''}"><div class="bar">${esc(title)}<i></i></div><div class="body">${inner}</div></${href?'a':'div'}>`}
+function render(){
+ const vm=(CFG.video||'').match(/(?:v=|youtu\.be\/|embed\/|shorts\/|^)([\w-]{11})(?![\w-])/);
+ $('#vid').innerHTML=vm?`<iframe src="https://www.youtube-nocookie.com/embed/${vm[1]}" title="video" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`:'<p>meow</p>';
+ $('#vnote').style.display=CFG.videoNote?'':'none';$('#vnotebody').innerHTML=md(CFG.videoNote||'');
+ $('#tag').textContent=CFG.tagline;$('#about').innerHTML=md(CFG.about);
+ $('#posts').innerHTML=POSTS.length?POSTS.map(p=>card('',p.title,`<div class="meta">${esc(when(p))}</div><p>${esc(p.body.replace(/[#*`>\-\[\]!]/g,'').slice(0,150))}...</p>`,'#post/'+p.slug)).join(''):card('','nothing yet','<p>no notes here yet. drop a .md file in posts/ and list it in posts/index.json.</p>');
+ const link=(x)=>card('',x.title,`<p>${esc(x.note)}</p>`,x.url);
+ $('#music').innerHTML=CFG.music.map(link).join('');$('#projects').innerHTML=CFG.projects.map(link).join('');
+ const last=POSTS[0];
+ $('#homegrid').innerHTML=(last?card('','latest note >',`<b>${esc(last.title)}</b><div class="meta">${esc(when(last))}</div>`,'#post/'+last.slug):'')+card('','about >','<p>a bit about me !!</p>','#about')+card('','music >','<p>music i like and music i make</p>','#music')+card('','projects >','<p>my thingymajigs :p</p>','#projects')}
+/* ===== router ===== */
+function route(){const h=location.hash.slice(1)||'home';let v=h.split('/')[0];
+ if(v==='post'){const p=POSTS.find(x=>x.slug===h.split('/')[1]);if(p){$('#ptitle').firstChild.textContent=p.title;$('#pbody').innerHTML=`<div class="meta">${esc(when(p))}</div>`+md(p.body)}else v='blog'}
+ document.querySelectorAll('.view').forEach(e=>e.classList.toggle('on',e.id==='v-'+v));
+ document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+(v==='post'?'blog':v)));scrollTo(0,0)}
+addEventListener('hashchange',route);
+/* ===== wordmark, lights, mood ===== */
+$('#mark').innerHTML=[...'synesthesia'].map(c=>`<span>${c}</span>`).join('');
+const LG=$('#lights'),N=Math.max(10,Math.round(innerWidth/70));
+for(let i=0;i<N;i++){const b=document.createElement('b'),x=(i+.5)/N*100;b.style.left=`calc(${x}% - 5px)`;b.style.top=(10+14*Math.sin(((i%6)/6)*Math.PI))+'px';b.style.animationDelay=(-Math.random()*4)+'s';b.style.animationDuration=(3+Math.random()*3)+'s';LG.appendChild(b)}
+/* ===== sparkle trail ===== */
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;let lt=0;
+function spark(x,y,n=1){if(calm)return;for(let i=0;i<n;i++){const s=document.createElement('span');s.className='sp';s.textContent='✦♡✧·'[Math.floor(Math.random()*4)];
+ s.style.left=x+'px';s.style.top=y+'px';s.style.setProperty('--dx',(Math.random()*60-30)+'px');s.style.setProperty('--dy',(Math.random()*50+10)+'px');s.style.setProperty('--r',(Math.random()*180-90)+'deg');
+ document.body.appendChild(s);setTimeout(()=>s.remove(),1000)}}
+addEventListener('pointermove',e=>{const n=performance.now();if(n-lt>55){lt=n;spark(e.clientX,e.clientY)}});
+addEventListener('pointerdown',e=>spark(e.clientX,e.clientY,9));
+/* ===== rain on the window ===== */
+const cv=$('#rain'),cx=cv.getContext('2d');let D=[];
+function size(){cv.width=innerWidth;cv.height=innerHeight;D=Array.from({length:Math.round(innerWidth/9)},()=>({x:Math.random()*cv.width,y:Math.random()*cv.height,l:8+Math.random()*16,v:5+Math.random()*7}))}
+size();addEventListener('resize',size);
+(function loop(){cx.clearRect(0,0,cv.width,cv.height);cx.strokeStyle='rgba(200,215,255,.28)';cx.lineWidth=1;cx.beginPath();
+ for(const d of D){cx.moveTo(d.x,d.y);cx.lineTo(d.x-d.l*.2,d.y+d.l);d.y+=d.v;d.x-=d.v*.2;if(d.y>cv.height){d.y=-20;d.x=Math.random()*cv.width+40}}
+ cx.stroke();if(!calm)requestAnimationFrame(loop)})();
+/* ===== ambience: rain hiss + fan hum, made in the browser, no audio files ===== */
+let ac,master,on=0;
+$('#amb').onclick=()=>{if(!ac){ac=new(window.AudioContext||window.webkitAudioContext)();master=ac.createGain();master.gain.value=0;master.connect(ac.destination);
+ const noise=(type,f,g)=>{const b=ac.createBuffer(1,ac.sampleRate*2,ac.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
+  const s=ac.createBufferSource();s.buffer=b;s.loop=true;const fl=ac.createBiquadFilter();fl.type=type;fl.frequency.value=f;const gn=ac.createGain();gn.gain.value=g;s.connect(fl).connect(gn).connect(master);s.start()};
+ noise('highpass',2200,.02);noise('lowpass',260,.13);
+ const o=ac.createOscillator(),og=ac.createGain();o.frequency.value=58;og.gain.value=.01;o.connect(og).connect(master);o.start()}
+ on=!on;ac.resume();master.gain.setTargetAtTime(on?.4:0,ac.currentTime,.5);$('#amb').classList.toggle('on',!!on);$('#amb').setAttribute('aria-pressed',!!on)};
+/* ===== go ===== */
+loadPosts().then(()=>{render();route()});render();route();
+</script></body></html>
